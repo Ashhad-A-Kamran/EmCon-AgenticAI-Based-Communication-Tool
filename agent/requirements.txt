@@ -1,0 +1,11 @@
+langgraph
+langchain
+langchain-core
+langchain-openai
+fastmcp
+python-dotenv
+json-repair
+pydantic
+logger
+fastapi
+uvicorn

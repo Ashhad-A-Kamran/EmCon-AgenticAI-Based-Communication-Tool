@@ -1,0 +1,25 @@
+# Use slim Python 3.11 base
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential curl && \
+    rm -rf /var/lib/apt/lists/*
+
+
+# Copy only the agent directory (ignores __pycache__ via .dockerignore)
+COPY . /app
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Set your OpenAI API key (⚠️ gets baked into the image)
+ENV OPENAI_API_KEY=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
+
+# Expose a port (optional, useful if agent becomes a service)
+EXPOSE 8010
+
+# Run agent
+CMD ["python", "mcp_client.py"]

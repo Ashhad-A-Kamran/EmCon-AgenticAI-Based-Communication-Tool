@@ -1,0 +1,7 @@
+fastmcp
+langchain-chroma
+langchain-huggingface
+langchain-text-splitters
+chromadb
+sentence-transformers
+torch

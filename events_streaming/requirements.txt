@@ -1,0 +1,8 @@
+fastapi
+pydantic
+httpx
+google-auth
+google-auth-oauthlib
+google-api-python-client
+logger
+uvicorn

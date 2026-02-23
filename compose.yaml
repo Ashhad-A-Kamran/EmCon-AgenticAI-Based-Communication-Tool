@@ -1,0 +1,112 @@
+services:
+  google_auth_server:
+    build:
+      context: ./mcp_servers/google_auth_server
+      dockerfile: dockerfile
+    image: google_auth_server:latest
+    container_name: google_auth_server
+    ports:
+      - "8005:8005"
+    env_file:
+      - .env
+
+  calendar_server:
+    build:
+      context: ./mcp_servers/calendar_mcp_server
+      dockerfile: dockerfile
+    image: calendar:latest
+    container_name: calendar_server
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - google_auth_server
+
+  docs_server:
+    build:
+      context: ./mcp_servers/docs_mcp_server
+      dockerfile: dockerfile
+    image: docs:latest
+    container_name: docs_server
+    ports:
+      - "8003:8003"
+    env_file:
+      - .env
+    depends_on:
+      - google_auth_server
+
+  drive_server:
+    build:
+      context: ./mcp_servers/drive_mcp_server
+      dockerfile: dockerfile
+    image: drive:latest
+    container_name: drive_server
+    ports:
+      - "8002:8002"
+    env_file:
+      - .env
+    depends_on:
+      - google_auth_server
+
+  gmail_server:
+    build:
+      context: ./mcp_servers/gmail_mcp_server
+      dockerfile: dockerfile
+    image: gmail:latest
+    container_name: gmail_server
+    ports:
+      - "8001:8001" 
+    env_file:
+      - .env
+    depends_on:
+      - google_auth_server
+
+
+  date_server:
+    build:
+      context: ./mcp_servers/date_mcp_server
+      dockerfile: dockerfile
+    image: date:latest
+    container_name: date_server
+    ports:
+      - "8006:8006" 
+    env_file:
+      - .env
+    depends_on:
+      - google_auth_server    
+
+  agent_service:
+    build:
+      context: ./agent
+      dockerfile: dockerfile
+    image: agent:latest
+    container_name: agent_service
+    ports:
+      - "8010:8010" 
+    env_file:
+      - .env
+
+  events_streaming:
+    build:
+      context: ./events_streaming
+      dockerfile: dockerfile
+    image: events:latest
+    container_name: events_streaming
+    ports:
+      - "8080:8080" 
+    env_file:
+      - .env
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: dockerfile
+    image: backend:latest
+    container_name: backend
+    ports:
+      - "9000:9000" 
+    env_file:
+      - .env
+    depends_on:
+      - google_auth_server
