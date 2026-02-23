@@ -15,8 +15,6 @@ COPY . /app
 
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Set your OpenAI API key (⚠️ gets baked into the image)
-# ENV OPENAI_API_KEY=abcd
 
 # Expose a port (optional, useful if agent becomes a service)
 EXPOSE 8010
